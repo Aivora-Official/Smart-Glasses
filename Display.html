@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIVORA AI — Launching 25 Dec 2026 | Smart Glasses &amp; Superintelligence</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg-space: #05040a;
+    --bg-deep: #0b0716;
+    --obsidian-violet: #1A0B2E;
+    --neutron-gold: #FFC300;
+    --aether-mint: #00FFCC;
+    --holo-pearl: #F8F9FA;
+    --text-muted: #a3a8c3;
+    --glass-bg: rgba(26, 11, 46, 0.58);
+    --glass-border: rgba(0, 255, 204, 0.25);
+    --gold-border: rgba(255, 195, 0, 0.48);
+    --alert-crimson: #ff2a55;
+    --wa-green: #25D366;
+    --wa-dark: #0b141a;
+    --wa-header: #111b21;
+    --wa-bubble-in: #202c33;
+    --wa-bubble-out: #005c4b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-space);
+    color: var(--holo-pearl);
+    font-family: 'Rajdhani', sans-serif;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #cosmic-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neutron-gold), var(--aether-mint));
+    width: 0%;
+    z-index: 9999;
+    box-shadow: 0 0 12px var(--aether-mint);
+  }
+
+  /* PURE CSS ICON MARKERS */
+  .css-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 14px;
+    background: rgba(255, 195, 0, 0.08);
+    border: 1px solid rgba(255, 195, 0, 0.35);
+  }
+
+  .ico-sos::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--alert-crimson);
+    box-shadow: 0 0 14px var(--alert-crimson);
+  }
+
+  .ico-scan::before {
+    content: "";
+    width: 20px;
+    height: 14px;
+    border: 2px solid var(--aether-mint);
+    border-radius: 3px;
+    box-shadow: inset 0 0 6px rgba(0, 255, 204, 0.4);
+  }
+
+  .ico-vision::before {
+    content: "";
+    width: 22px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--neutron-gold);
+    box-shadow: inset 0 0 0 4px var(--aether-mint);
+  }
+
+  .ico-lock::before {
+    content: "";
+    width: 14px;
+    height: 12px;
+    border: 2px solid var(--aether-mint);
+    border-radius: 3px;
+    margin-top: 5px;
+  }
+  .ico-lock::after {
+    content: "";
+    width: 10px;
+    height: 8px;
+    border: 2px solid var(--aether-mint);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    position: absolute;
+    top: 10px;
+  }
+
+  .ico-genz::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--neutron-gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(255, 195, 0, 0.45);
+  }
+
+  .ico-judge::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border-top: 3px solid var(--aether-mint);
+    border-right: 3px solid var(--neutron-gold);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.25);
+    border-left: 3px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .ico-pulse::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--aether-mint);
+    box-shadow: 0 -6px 0 var(--neutron-gold), 0 6px 0 var(--aether-mint);
+  }
+
+  .ico-grid::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--neutron-gold);
+    box-shadow: inset 0 0 0 4px rgba(0, 255, 204, 0.25);
+  }
+
+  .css-dot-mint {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--aether-mint);
+    box-shadow: 0 0 8px var(--aether-mint);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .css-dot-gold {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neutron-gold);
+    box-shadow: 0 0 8px var(--neutron-gold);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* LAUNCH TICKER BAR */
+  .launch-ticker {
+    background: linear-gradient(90deg, rgba(26, 11, 46, 0.95), rgba(11, 7, 22, 0.98), rgba(26, 11, 46, 0.95));
+    border-bottom: 1px solid var(--gold-border);
+    padding: 10px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  .ticker-text {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .countdown-boxes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cd-unit {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(0, 255, 204, 0.35);
+    color: var(--aether-mint);
+    font-weight: 600;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    background: rgba(5, 4, 10, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0, 255, 204, 0.18);
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .brand-logo-svg {
+    width: 36px;
+    height: 36px;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 204, 0.5));
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 2.5px;
+    background: linear-gradient(90deg, var(--holo-pearl) 65%, var(--neutron-gold) 80%, var(--aether-mint) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--holo-pearl);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--aether-mint);
+    text-shadow: 0 0 10px var(--aether-mint);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--neutron-gold);
+    border: 1px solid var(--neutron-gold);
+    background: rgba(255, 195, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 195, 0, 0.2);
+    white-space: nowrap;
+  }
+
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 255, 204, 0.35);
+    background: rgba(26, 11, 46, 0.7);
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .hamburger-btn span {
+    width: 20px;
+    height: 2px;
+    background: var(--aether-mint);
+    border-radius: 2px;
+    transition: 0.25s;
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: sticky;
+    top: 64px;
+    z-index: 999;
+    background: rgba(8, 5, 18, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--gold-border);
+    padding: 14px 5% 18px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobile-drawer.open {
+    display: flex;
+  }
+
+  .mobile-drawer a {
+    color: var(--holo-pearl);
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 1.5px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: rgba(26, 11, 46, 0.45);
+    border: 1px solid rgba(0, 255, 204, 0.14);
+  }
+
+  .mobile-drawer a:active {
+    border-color: var(--aether-mint);
+    color: var(--aether-mint);
+  }
+
+  section {
+    padding: 72px 5%;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--aether-mint);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    border-left: 3px solid var(--neutron-gold);
+    background: rgba(0, 255, 204, 0.06);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    color: var(--holo-pearl);
+    line-height: 1.2;
+  }
+
+  .section-title span {
+    background: linear-gradient(90deg, var(--neutron-gold), var(--aether-mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin-bottom: 34px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 84vh;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 32px;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: rgba(26, 11, 46, 0.85);
+    border: 1px solid var(--aether-mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--aether-mint);
+    margin-bottom: 18px;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.18);
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neutron-gold);
+    box-shadow: 0 0 10px var(--neutron-gold);
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.5; }
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.1rem, 4.8vw, 4.1rem);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--neutron-gold), var(--aether-mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-tagline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 5px;
+    color: var(--neutron-gold);
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .hero p {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    max-width: 640px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .btn-primary, .btn-secondary, .btn-whatsapp {
+    padding: 14px 22px;
+    min-height: 46px;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .btn-primary {
+    color: #05040a;
+    background: linear-gradient(135deg, var(--neutron-gold), #ffdf6b);
+    box-shadow: 0 0 25px rgba(255, 195, 0, 0.45);
+    border: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(255, 195, 0, 0.75);
+  }
+
+  .btn-secondary {
+    color: var(--aether-mint);
+    background: rgba(26, 11, 46, 0.72);
+    border: 1px solid var(--aether-mint);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 255, 204, 0.15);
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
+  }
+
+  .btn-whatsapp {
+    color: #05040a;
+    background: linear-gradient(135deg, #25D366, #5ef596);
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.4);
+    border: none;
+  }
+
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(37, 211, 102, 0.75);
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+  }
+
+  .metric-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.35rem;
+    color: var(--aether-mint);
+  }
+
+  .metric-box span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .hero-visual-card {
+    position: relative;
+    background: radial-gradient(circle at center, rgba(26, 11, 46, 0.9), rgba(5, 4, 10, 0.95));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 0 50px rgba(26, 11, 46, 0.9), inset 0 0 30px rgba(0, 255, 204, 0.1);
+    text-align: center;
+  }
+
+  .hero-crest-display {
+    width: 100%;
+    padding: 32px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 195, 0, 0.38);
+    background: radial-gradient(circle, rgba(255, 195, 0, 0.14), rgba(5, 4, 10, 0.92));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  .launch-ribbon {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 195, 0, 0.15);
+    border: 1px solid var(--neutron-gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--neutron-gold);
+    font-weight: 600;
+  }
+
+  .orbital-ring-badge {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 195, 0, 0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  /* AIVORA AI LIVE INTELLIGENCE CONSOLE */
+  .ai-spotlight {
+    background: linear-gradient(145deg, rgba(26, 11, 46, 0.82), rgba(8, 6, 18, 0.95));
+    border: 1px solid var(--gold-border);
+    border-radius: 22px;
+    padding: 38px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(26, 11, 46, 0.85);
+  }
+
+  .spotlight-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .future-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .pillar-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.52);
+    border: 1px solid rgba(0, 255, 204, 0.22);
+  }
+
+  .pillar-box strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.84rem;
+    color: var(--aether-mint);
+    margin-bottom: 4px;
+  }
+
+  .pillar-box span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .ai-terminal-box {
+    background: #040308;
+    border: 1px solid var(--aether-mint);
+    border-radius: 14px;
+    padding: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.15);
+  }
+
+  .terminal-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 0.74rem;
+    color: var(--neutron-gold);
+  }
+
+  .api-key-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .api-key-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(26, 11, 46, 0.55);
+    border: 1px solid rgba(255, 195, 0, 0.35);
+    color: var(--holo-pearl);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    outline: none;
+  }
+
+  .api-key-input:focus {
+    border-color: var(--aether-mint);
+  }
+
+  .terminal-log {
+    font-size: 0.82rem;
+    color: #d4f7ee;
+    line-height: 1.65;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(11, 7, 22, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow-wrap: anywhere;
+  }
+
+  .chat-msg-user {
+    color: var(--neutron-gold);
+    margin-top: 8px;
+  }
+
+  .chat-msg-ai {
+    color: var(--aether-mint);
+    margin-top: 4px;
+    white-space: pre-wrap;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .prompt-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .mini-btn {
+    background: rgba(0, 255, 204, 0.12);
+    border: 1px solid var(--aether-mint);
+    color: var(--aether-mint);
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .mini-btn:hover, .mini-btn.active-filter {
+    background: var(--aether-mint);
+    color: #05040a;
+    font-weight: 600;
+  }
+
+  /* 3D INTERACTIVE HARDWARE BREAKDOWN */
+  .hardware-stage {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 26px;
+    align-items: stretch;
+  }
+
+  .canvas-3d-wrapper {
+    position: relative;
+    background: radial-gradient(circle at center, #140926 0%, #05040a 100%);
+    border: 1px solid var(--aether-mint);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 35px rgba(0, 255, 204, 0.15);
+  }
+
+  #glasses-3d-canvas {
+    width: 100%;
+    height: 440px;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #glasses-3d-canvas:active {
+    cursor: grabbing;
+  }
+
+  .canvas-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(5, 4, 10, 0.88);
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .part-inspector {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .part-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .part-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(5, 4, 10, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .part-item:hover, .part-item.active {
+    border-color: var(--neutron-gold);
+    background: rgba(255, 195, 0, 0.1);
+    transform: translateX(4px);
+  }
+
+  .part-item h4 {
+    color: var(--neutron-gold);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+  }
+
+  .part-item p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .optics-card {
+    background: rgba(11, 7, 22, 0.88);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 28px;
+  }
+
+  .optics-svg-box {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 14px;
+    padding-bottom: 6px;
+  }
+
+  .swipe-hint {
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--aether-mint);
+    margin-top: 8px;
+  }
+
+  /* TECH SPECS TABLE & FILTER */
+  .specs-table-wrapper {
+    margin-top: 28px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 22px;
+  }
+
+  .specs-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+  }
+
+  .specs-table th, .specs-table td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .specs-table th {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    color: var(--neutron-gold);
+    letter-spacing: 1px;
+  }
+
+  .specs-table td:first-child {
+    font-weight: 700;
+    color: var(--aether-mint);
+  }
+
+  /* INTERACTIVE CORNER HUD SIMULATOR */
+  .hud-sim-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .mode-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mode-btn {
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--holo-pearl);
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .mode-btn.active, .mode-btn:hover {
+    border-color: var(--aether-mint);
+    background: rgba(0, 255, 204, 0.12);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+  }
+
+  .mode-btn .m-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.84rem;
+    color: var(--aether-mint);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .mode-btn span:last-child {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .visor-viewport {
+    position: relative;
+    min-height: 420px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0d1326 0%, #1a0b2e 55%, #071921 100%);
+    border: 2px solid var(--neutron-gold);
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255, 195, 0, 0.2);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .visor-street-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 255, 204, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 204, 0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    transform: perspective(400px) rotateX(45deg) translateY(80px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .visor-top-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .visor-reticle {
+    position: relative;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: rgba(248, 249, 250, 0.78);
+    background: rgba(5, 4, 10, 0.55);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .gpio4-flash-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  .flash-bulb-css {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+
+  .gpio4-flash-indicator.glow-active {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 26px rgba(255, 255, 255, 0.85);
+  }
+
+  .gpio4-flash-indicator.glow-active .flash-bulb-css {
+    background: #ffffff;
+    box-shadow: 0 0 14px #ffffff, 0 0 24px var(--neutron-gold);
+  }
+
+  .corner-oled-combiner {
+    width: 295px;
+    max-width: 100%;
+    background: rgba(2, 12, 18, 0.9);
+    border: 2px solid var(--aether-mint);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--aether-mint);
+    box-shadow: 0 0 28px rgba(0, 255, 204, 0.45), inset 0 0 14px rgba(0, 255, 204, 0.2);
+    transition: all 0.3s;
+    margin-left: auto;
+  }
+
+  .corner-oled-combiner.sos-flash {
+    border-color: var(--alert-crimson);
+    color: #ff6b86;
+    background: rgba(45, 4, 14, 0.95);
+    box-shadow: 0 0 35px rgba(255, 42, 85, 0.85);
+    animation: sosBlink 0.7s infinite alternate;
+  }
+
+  @keyframes sosBlink {
+    from { transform: scale(1); }
+    to { transform: scale(1.02); }
+  }
+
+  .judge-bar-card {
+    margin-top: 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .meter-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    margin: 6px 0 12px;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--neutron-gold), var(--aether-mint));
+  }
+
+  /* FEATURES GRID */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neutron-gold);
+    box-shadow: 0 12px 30px rgba(26, 11, 46, 0.9);
+  }
+
+  .feature-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--holo-pearl);
+  }
+
+  .feature-card p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  /* CONTACT & DIRECT CONNECT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .contact-card {
+    background: linear-gradient(145deg, rgba(26, 11, 46, 0.85), rgba(8, 6, 18, 0.95));
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .direct-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .contact-input, .contact-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(5, 4, 10, 0.85);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    color: var(--holo-pearl);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .contact-input:focus, .contact-textarea:focus {
+    border-color: var(--neutron-gold);
+  }
+
+  /* FOUNDER & TEAM */
+  .founder-banner {
+    background: linear-gradient(135deg, rgba(26, 11, 46, 0.95) 0%, rgba(12, 8, 24, 0.98) 60%, rgba(255, 195, 0, 0.12) 100%);
+    border: 2px solid var(--neutron-gold);
+    border-radius: 22px;
+    padding: 34px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: 0 0 45px rgba(255, 195, 0, 0.22);
+  }
+
+  .founder-crest {
+    width: 112px;
+    height: 112px;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgba(255, 195, 0, 0.25), rgba(26, 11, 46, 0.95));
+    border: 2px solid var(--aether-mint);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.35);
+  }
+
+  .founder-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cyber-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 195, 0, 0.16);
+    color: var(--neutron-gold);
+    border: 1px solid var(--neutron-gold);
+  }
+
+  .cyber-tag.mint {
+    background: rgba(0, 255, 204, 0.12);
+    color: var(--aether-mint);
+    border-color: var(--aether-mint);
+  }
+
+  .founder-banner h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    letter-spacing: 2px;
+    color: var(--holo-pearl);
+    margin-bottom: 6px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .team-card {
+    background: rgba(15, 9, 28, 0.78);
+    border: 1px solid rgba(0, 255, 204, 0.2);
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+  }
+
+  .team-card:hover {
+    border-color: var(--aether-mint);
+    transform: translateY(-4px);
+  }
+
+  .team-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--aether-mint);
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 6px;
+  }
+
+  .team-card h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.08rem;
+    color: var(--holo-pearl);
+    margin-bottom: 6px;
+  }
+
+  .team-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  /* FAQ ACCORDION */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .faq-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+  }
+
+  .faq-q {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--neutron-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .faq-a {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .faq-item.open .faq-a {
+    display: block;
+  }
+
+  footer {
+    border-top: 1px solid rgba(0, 255, 204, 0.2);
+    background: rgba(4, 3, 9, 0.95);
+    padding: 36px 5% 86px;
+    text-align: center;
+  }
+
+  footer p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+
+  /* FLOATING WHATSAPP LAUNCHER */
+  .floating-wa-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1500;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, #25D366, #16a34a);
+    color: #04130a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .floating-wa-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 34px rgba(37, 211, 102, 0.7);
+  }
+
+  /* WHATSAPP INTRO MODAL */
+  .wa-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(3, 2, 8, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .wa-modal-backdrop.open {
+    display: flex;
+  }
+
+  .wa-modal-box {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--wa-dark);
+    border: 1px solid rgba(37, 211, 102, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(37, 211, 102, 0.2);
+    animation: modalPop 0.22s ease-out;
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .wa-modal-header {
+    background: var(--wa-header);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .wa-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wa-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 195, 0, 0.28), #1A0B2E);
+    border: 2px solid var(--wa-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--neutron-gold);
+    flex-shrink: 0;
+  }
+
+  .wa-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--holo-pearl);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wa-chat-area {
+    padding: 16px;
+    background-image: radial-gradient(rgba(37, 211, 102, 0.06) 1px, transparent 1px);
+    background-size: 16px 16px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .wa-bubble-in {
+    background: var(--wa-bubble-in);
+    color: #e9edef;
+    padding: 12px 14px;
+    border-radius: 0 14px 14px 14px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--wa-green);
+  }
+
+  .wa-bubble-time {
+    display: block;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    color: #8696a0;
+    margin-top: 6px;
+  }
+
+  .wa-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .wa-chip {
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid rgba(37, 211, 102, 0.45);
+    color: #9bf5bc;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .wa-chip:hover, .wa-chip.active {
+    background: var(--wa-green);
+    color: #04130a;
+    font-weight: 700;
+  }
+
+  .wa-preview-bubble {
+    background: var(--wa-bubble-out);
+    color: #e9edef;
+    padding: 10px 12px;
+    border-radius: 14px 0 14px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .wa-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wa-field {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #1f2c34;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.98rem;
+    outline: none;
+  }
+
+  .wa-field:focus {
+    border-color: var(--wa-green);
+  }
+
+  /* MOBILE & TABLET RESPONSIVENESS */
+  @media (max-width: 960px) {
+    section {
+      padding: 52px 4.5%;
+    }
+    .nav-links {
+      display: none;
+    }
+    .hamburger-btn {
+      display: flex;
+    }
+    .hero, .spotlight-grid, .hardware-stage, .hud-sim-grid, .founder-banner, .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      min-height: auto;
+      padding-top: 22px;
+      gap: 26px;
+    }
+    .hud-sim-grid .visor-viewport {
+      order: -1;
+    }
+    .founder-banner {
+      text-align: center;
+      justify-items: center;
+      padding: 26px 20px;
+    }
+    .founder-badge-row {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .launch-ticker {
+      justify-content: center;
+      text-align: center;
+      font-size: 0.72rem;
+      padding: 8px 4%;
+    }
+    .ticker-text {
+      justify-content: center;
+    }
+    .nav-badge {
+      display: none;
+    }
+    .brand-text {
+      font-size: 1.08rem;
+      letter-spacing: 2px;
+    }
+    .hero-pill {
+      font-size: 0.68rem;
+      padding: 6px 12px;
+    }
+    .hero-tagline {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+    }
+    .hero p, .section-subtitle {
+      font-size: 1rem;
+    }
+    .hero-buttons {
+      flex-direction: column;
+    }
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary,
+    .hero-buttons .btn-whatsapp {
+      width: 100%;
+    }
+    .hero-metrics {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric-box h3 {
+      font-size: 1.02rem;
+    }
+    .metric-box span {
+      font-size: 0.68rem;
+    }
+    .ai-spotlight {
+      padding: 20px 16px;
+      border-radius: 16px;
+    }
+    .future-pillars {
+      grid-template-columns: 1fr;
+    }
+    .api-key-bar, .chat-input-row {
+      flex-direction: column;
+    }
+    .api-key-bar .mini-btn, .chat-input-row .btn-primary {
+      width: 100%;
+      padding: 11px;
+    }
+    #glasses-3d-canvas {
+      height: 310px;
+    }
+    .canvas-controls {
+      justify-content: center;
+      text-align: center;
+    }
+    .swipe-hint {
+      display: block;
+    }
+    .specs-table-wrapper, .optics-card, .contact-card {
+      padding: 18px 15px;
+    }
+
+    /* STACKED CARD VIEW FOR SPECS TABLE ON MOBILE */
+    .specs-table thead {
+      display: none;
+    }
+    .specs-table, .specs-table tbody, .specs-table tr, .specs-table td {
+      display: block;
+      width: 100%;
+    }
+    .specs-table tr {
+      background: rgba(5, 4, 10, 0.65);
+      border: 1px solid rgba(0, 255, 204, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .specs-table td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 7px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    .specs-table td:last-child {
+      border-bottom: none;
+    }
+    .specs-table td::before {
+      content: attr(data-label);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--neutron-gold);
+      text-transform: uppercase;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .visor-viewport {
+      min-height: 340px;
+      padding: 14px;
+    }
+    .corner-oled-combiner {
+      width: 100%;
+      margin-left: 0;
+      padding: 14px;
+    }
+    .floating-wa-btn {
+      right: 12px;
+      bottom: 12px;
+      padding: 11px 15px;
+      font-size: 0.72rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<canvas id="cosmic-canvas"></canvas>
+
+<!-- OFFICIAL LAUNCH PUBLICITY TICKER -->
+<div class="launch-ticker">
+  <div class="ticker-text">
+    <span class="css-dot-gold"></span>
+    <strong style="color:var(--neutron-gold);">AIVORA AI LAUNCH: 25 DEC 2026</strong>
+    <span style="color:var(--text-muted);">— Created &amp; Owned by Mohammed Arfan</span>
+  </div>
+  <div class="countdown-boxes" id="launch-countdown">
+    <span class="cd-unit" id="cd-days">00D</span>
+    <span class="cd-unit" id="cd-hrs">00H</span>
+    <span class="cd-unit" id="cd-min">00M</span>
+    <span class="cd-unit" id="cd-sec">00S</span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#top" class="brand-lockup">
+    <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none">
+      <ellipse cx="50" cy="50" rx="42" ry="18" transform="rotate(-32 50 50)" stroke="#FFC300" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="42" ry="18" transform="rotate(32 50 50)" stroke="#00FFCC" stroke-width="5"/>
+      <circle cx="50" cy="50" r="14" fill="#1A0B2E" stroke="#F8F9FA" stroke-width="3"/>
+      <path d="M50 40 L58 58 L50 54 L42 58 Z" fill="#FFC300"/>
+    </svg>
+    <span class="brand-text">AIVORA AI</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#aivora-ecosystem">Aivora AI</a></li>
+    <li><a href="#hardware-3d">3D Hardware</a></li>
+    <li><a href="#hud-simulator">HUD &amp; Judge Lab</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#architects">Credits</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="nav-badge">LAUNCH: 25 DEC 2026</div>
+    <button type="button" class="hamburger-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAVIGATION DRAWER -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="#aivora-ecosystem" onclick="closeMobileMenu()">Aivora AI Live Console</a>
+  <a href="#hardware-3d" onclick="closeMobileMenu()">3D Hardware &amp; Optics</a>
+  <a href="#hud-simulator" onclick="closeMobileMenu()">Corner HUD &amp; Judge Lab</a>
+  <a href="#features" onclick="closeMobileMenu()">Safety &amp; Gen-Z Features</a>
+  <a href="#contact" onclick="closeMobileMenu()">Direct Call &amp; WhatsApp</a>
+  <a href="#architects" onclick="closeMobileMenu()">Creator &amp; Credits</a>
+</div>
+
+<!-- HERO SECTION -->
+<section id="top" class="hero">
+  <div>
+    <div class="hero-pill">
+      <span class="pulse-dot"></span>
+      <span>PROTOTYPE LIVE &bull; LAUNCHING 25 DEC 2026</span>
+    </div>
+    <h1>AIVORA AI <span>SMART GLASSES</span></h1>
+    <div class="hero-tagline">THINK &bull; INNOVATE &bull; EVOLVE</div>
+    <p>
+      <strong>Aivora AI</strong>—created and owned by <strong>Mohammed Arfan</strong>—is the upcoming intelligence platform launching on <strong>25 December 2026</strong> to shape the future. This working wearable prototype pairs a 50mm Optical Corner HUD, subtle GPIO-4 SOS flash cue + siren, and on-demand ESP32-CAM vision.
+    </p>
+    <div class="hero-buttons">
+      <a href="#aivora-ecosystem" class="btn-primary">TRY AIVORA AI LIVE</a>
+      <a href="tel:+917014700000" class="btn-secondary">CALL MOHAMMED ARFAN</a>
+      <button type="button" class="btn-whatsapp" onclick="openWhatsAppModal('25 Dec Launch Info')">WHATSAPP CONNECT</button>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric-box">
+        <h3>25 DEC 2026</h3>
+        <span>Aivora Launch</span>
+      </div>
+      <div class="metric-box">
+        <h3>50 mm</h3>
+        <span>Corner HUD</span>
+      </div>
+      <div class="metric-box">
+        <h3>&lt; 2.0 s</h3>
+        <span>SOS + Flash + GPS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual-card">
+    <div class="hero-crest-display">
+      <svg width="104" height="104" viewBox="0 0 100 100" fill="none">
+        <ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(-32 50 50)" stroke="#FFC300" stroke-width="4"/>
+        <ellipse cx="50" cy="50" rx="44" ry="18" transform="rotate(32 50 50)" stroke="#00FFCC" stroke-width="4"/>
+        <circle cx="50" cy="50" r="16" fill="#1A0B2E" stroke="#F8F9FA" stroke-width="3"/>
+        <path d="M50 38 L60 60 L50 55 L40 60 Z" fill="#FFC300"/>
+      </svg>
+      <div style="font-family:'Orbitron',sans-serif; font-size:1.4rem; font-weight:900; letter-spacing:4px; margin-top:14px; color:var(--holo-pearl);">AIVORA AI</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.76rem; color:var(--aether-mint); margin-top:6px;">THE FUTURE OF INTELLIGENCE BY MOHAMMED ARFAN</div>
+      <div class="launch-ribbon">OFFICIAL RELEASE: 25 DECEMBER 2026</div>
+    </div>
+    <div class="orbital-ring-badge">
+      <span style="display:inline-flex; align-items:center; gap:6px;"><span class="css-dot-mint"></span> PROTOTYPE: ASSEMBLED &amp; TESTED</span>
+      <span style="color: var(--neutron-gold);">OWNER: MOHAMMED ARFAN</span>
+    </div>
+  </div>
+</section>
+
+<!-- AIVORA AI GRAND PUBLICITY & LIVE INTELLIGENCE CONSOLE -->
+<section id="aivora-ecosystem">
+  <span class="section-tag">PUBLICITY CAMPAIGN &bull; LAUNCHING 25 DECEMBER 2026</span>
+  <h2 class="section-title">AIVORA AI — BUILDING <span>THE FUTURE</span></h2>
+  <p class="section-subtitle">
+    Created and owned by <strong>Mohammed Arfan</strong>, <strong>Aivora AI</strong> is a next-generation intelligence ecosystem launching on <strong>25 December 2026</strong>. Enter your Aivora Cloud API key in the console for live cloud responses—or test instant built-in prototype responses.
+  </p>
+
+  <div class="ai-spotlight">
+    <div class="spotlight-grid">
+      <div>
+        <div class="cyber-tag" style="display:inline-block; margin-bottom:14px;">LAUNCH DATE: 25 DECEMBER 2026</div>
+        <h3 style="font-family:'Orbitron',sans-serif; font-size:1.5rem; margin-bottom:12px;">Why Aivora AI Defines Tomorrow</h3>
+        <p style="color:var(--text-muted); margin-bottom:14px;">
+          Built by <strong>Mohammed Arfan</strong> to evolve from smart eyewear into a full future-ready intelligence platform arriving <strong>25 December 2026</strong>—combining smart safety, hands-free cues, and practical daily assistance.
+        </p>
+
+        <div class="future-pillars">
+          <div class="pillar-box">
+            <strong>01 // FUTURE-FIRST AI</strong>
+            <span>Created by Mohammed Arfan as a forward-looking intelligence system.</span>
+          </div>
+          <div class="pillar-box">
+            <strong>02 // 25 DEC 2026 LAUNCH</strong>
+            <span>Official launch scheduled for 25 December 2026.</span>
+          </div>
+          <div class="pillar-box">
+            <strong>03 // GEN-Z SMART &amp; FAST</strong>
+            <span>Quick micro-cues, zero phone-checking distraction, and modern flow.</span>
+          </div>
+          <div class="pillar-box">
+            <strong>04 // SAFETY &amp; RELIABILITY</strong>
+            <span>SOS siren + subtle GPIO-4 flash glow + GPS alert + 5.00V power rail.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Aivora AI Console -->
+      <div class="ai-terminal-box">
+        <div class="terminal-header">
+          <span>AIVORA_AI_CORE // LIVE TERMINAL</span>
+          <span id="ai-engine-mode-label">ENGINE: AIVORA PROTOTYPE</span>
+        </div>
+
+        <div class="api-key-bar">
+          <input type="password" id="cloud-api-key" class="api-key-input" placeholder="Paste Aivora Cloud API key (optional for live AI)...">
+          <button type="button" class="mini-btn" onclick="applyCloudApiKey()">Connect Key</button>
+        </div>
+
+        <div class="terminal-log" id="ai-console-output">
+          <div class="chat-msg-ai">Aivora AI online. Created and owned by Mohammed Arfan. Official launch: 25 December 2026. Ask who made me or ask anything about the project!</div>
+        </div>
+
+        <form class="chat-input-row" onsubmit="handleAiChatSubmit(event)">
+          <input type="text" id="ai-chat-input" class="api-key-input" placeholder="Ask Aivora AI (e.g., who made you / project details)..." required>
+          <button type="submit" class="btn-primary" style="padding:10px 18px; min-height:40px; font-size:0.75rem;">Send</button>
+        </form>
+
+        <div class="prompt-btns">
+          <button type="button" class="mini-btn" onclick="askPreset('who made you')">who made you</button>
+          <button type="button" class="mini-btn" onclick="askPreset('tell me about this project in detail')">Project Details</button>
+          <button type="button" class="mini-btn" onclick="askPreset('when is aivora ai launching')">25 Dec Launch</button>
+          <button type="button" class="mini-btn" onclick="askPreset('how does sos and flash work')">SOS + Flash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D HARDWARE & OPTICAL ARCHITECTURE -->
+<section id="hardware-3d">
+  <span class="section-tag">INTERACTIVE 3D SCHEMATIC &amp; OPTICS</span>
+  <h2 class="section-title">3D WEARABLE <span>HARDWARE BREAKDOWN</span></h2>
+  <p class="section-subtitle">
+    Drag or swipe to rotate the 3D wireframe model, or tap any component below to inspect how the ESP32-CAM, 50mm Convex Optical Tube, and I2S Audio Array fit onto the assembled prototype.
+  </p>
+
+  <div class="hardware-stage">
+    <div class="canvas-3d-wrapper">
+      <canvas id="glasses-3d-canvas"></canvas>
+      <div class="canvas-controls">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" onclick="toggleExplode()">Exploded View</button>
+          <button type="button" class="mini-btn" id="spin-btn" onclick="toggleAutoSpin(this)">Auto-Rotate: ON</button>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--neutron-gold);">DRAG / SWIPE TO ROTATE 360 DEG</span>
+      </div>
+    </div>
+
+    <div class="part-inspector">
+      <div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--aether-mint);">COMPONENT TELEMETRY</span>
+        <div class="part-list">
+          <div class="part-item active" onclick="highlightPart('brain', this)">
+            <h4>1. ESP32-CAM + OV2640 Vision Core</h4>
+            <p>Mounted on right temple. Captures on-demand snapshots &amp; hosts local HTTP/OTA control server.</p>
+          </div>
+          <div class="part-item" onclick="highlightPart('optics', this)">
+            <h4>2. 50mm Convex Optical HUD Tube</h4>
+            <p>0.96" I2C OLED (GPIO 2/16) + 50mm Convex Lens (25mm focal spacing) + 45 deg Front-Surface Mirror.</p>
+          </div>
+          <div class="part-item" onclick="highlightPart('sos', this)">
+            <h4>3. Touch SOS + Subtle GPIO-4 Flash</h4>
+            <p>TTP223 Touch Sensor (GPIO 4) triggers SOS siren + GPS alert, accompanied by a subtle onboard flash glow.</p>
+          </div>
+          <div class="part-item" onclick="highlightPart('audio', this)">
+            <h4>4. Shared I2S Digital Audio Bus</h4>
+            <p>INMP441 Mic (GPIO 13) + MAX98357A Amp (GPIO 12) driving ear-speaker &amp; emergency siren tone.</p>
+          </div>
+          <div class="part-item" onclick="highlightPart('power', this)">
+            <h4>5. Regulated 5.0V Power + 1000uF Buffer</h4>
+            <p>3.7V LiPo + TP4056 + MT3608 Boost tuned to 5.00V with 1000uF capacitor stabilizing camera bursts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filterable Hardware Pinout & Spec Table -->
+  <div class="specs-table-wrapper">
+    <div class="specs-header-row">
+      <h3 style="font-family:'Orbitron',sans-serif; font-size:1.08rem; color:var(--neutron-gold);">
+        HARDWARE PINOUT &amp; ARCHITECTURE MATRIX
+      </h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="mini-btn active-filter" onclick="filterSpecs('all', this)">ALL</button>
+        <button type="button" class="mini-btn" onclick="filterSpecs('vision', this)">VISION</button>
+        <button type="button" class="mini-btn" onclick="filterSpecs('hud', this)">HUD</button>
+        <button type="button" class="mini-btn" onclick="filterSpecs('sos', this)">SOS</button>
+        <button type="button" class="mini-btn" onclick="filterSpecs('audio', this)">AUDIO</button>
+        <button type="button" class="mini-btn" onclick="filterSpecs('power', this)">POWER</button>
+      </div>
+    </div>
+    <table class="specs-table" id="specs-matrix-table">
+      <thead>
+        <tr>
+          <th>Subsystem</th>
+          <th>Component</th>
+          <th>GPIO / Bus</th>
+          <th>Role in Prototype</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="vision">
+          <td data-label="Subsystem">Neural &amp; Vision</td>
+          <td data-label="Component">ESP32-CAM + OV2640</td>
+          <td data-label="GPIO / Bus">Camera Bus / Wi-Fi</td>
+          <td data-label="Role">On-demand photo capture, AI scan &amp; web server</td>
+        </tr>
+        <tr data-cat="hud">
+          <td data-label="Subsystem">Corner HUD</td>
+          <td data-label="Component">0.96" SSD1306 OLED</td>
+          <td data-label="GPIO / Bus">I2C (GPIO 2 / 16)</td>
+          <td data-label="Role">Mirror-flipped text projected via 50mm convex lens</td>
+        </tr>
+        <tr data-cat="sos">
+          <td data-label="Subsystem">SOS &amp; Beacon</td>
+          <td data-label="Component">TTP223 + Flash LED</td>
+          <td data-label="GPIO / Bus">GPIO 4 (Shared)</td>
+          <td data-label="Role">2s hold triggers SOS + subtle flash visual glow</td>
+        </tr>
+        <tr data-cat="audio">
+          <td data-label="Subsystem">Digital Audio</td>
+          <td data-label="Component">INMP441 + MAX98357A</td>
+          <td data-label="GPIO / Bus">I2S (GPIO 12 / 13)</td>
+          <td data-label="Role">Voice feedback &amp; dual-tone emergency siren</td>
+        </tr>
+        <tr data-cat="power">
+          <td data-label="Subsystem">Power Rail</td>
+          <td data-label="Component">LiPo + MT3608 + 1000uF</td>
+          <td data-label="GPIO / Bus">5.00V Regulated</td>
+          <td data-label="Role">Brownout-free stability during Wi-Fi/camera spikes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Optical Ray-Tracing Schematic -->
+  <div class="optics-card">
+    <h3 style="font-family:'Orbitron',sans-serif; font-size:1.15rem; color:var(--neutron-gold);">
+      OPTICAL RAY-TRACING PATH — CORNER HUD PROJECTION
+    </h3>
+    <p style="color:var(--text-muted); font-size:0.94rem; margin-top:6px;">
+      Three-stage folded optical path inside a light-tight black sunboard housing so text appears crisp in the top-right corner:
+    </p>
+    <div class="swipe-hint">&larr; Swipe horizontally to inspect full ray-tracing diagram &rarr;</div>
+    <div class="optics-svg-box">
+      <svg viewBox="0 0 920 220" width="100%" height="220" style="min-width:720px;">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00FFCC" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#FFC300" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="30" width="540" height="140" rx="12" fill="#0c0818" stroke="#00FFCC" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="45" y="52" fill="#a3a8c3" font-family="JetBrains Mono" font-size="12">BLACK SUNBOARD OPTICAL HOUSING (56mm x 56mm x 65mm)</text>
+
+        <rect x="60" y="70" width="18" height="75" fill="#0284c7" stroke="#00FFCC" stroke-width="2"/>
+        <text x="45" y="165" fill="#00FFCC" font-family="JetBrains Mono" font-size="12" font-weight="bold">0.96" OLED</text>
+        <text x="45" y="182" fill="#a3a8c3" font-family="JetBrains Mono" font-size="10">(Mirror Flipped)</text>
+
+        <polygon points="78,80 250,65 250,150 78,135" fill="url(#beamGrad)"/>
+
+        <ellipse cx="255" cy="107" rx="14" ry="48" fill="rgba(186,230,253,0.35)" stroke="#FFC300" stroke-width="3"/>
+        <text x="205" y="175" fill="#FFC300" font-family="JetBrains Mono" font-size="12" font-weight="bold">50mm CONVEX LENS</text>
+        <text x="210" y="192" fill="#a3a8c3" font-family="JetBrains Mono" font-size="10">(25mm Spacing)</text>
+
+        <polygon points="268,72 475,85 475,130 268,142" fill="url(#beamGrad)"/>
+
+        <line x1="455" y1="145" x2="515" y2="70" stroke="#F8F9FA" stroke-width="6"/>
+        <text x="440" y="175" fill="#F8F9FA" font-family="JetBrains Mono" font-size="12" font-weight="bold">45 DEG MIRROR</text>
+
+        <polygon points="478,105 680,105 680,128 492,128" fill="rgba(255,195,0,0.35)"/>
+
+        <line x1="665" y1="80" x2="715" y2="145" stroke="#00FFCC" stroke-width="5"/>
+        <text x="635" y="65" fill="#00FFCC" font-family="JetBrains Mono" font-size="12" font-weight="bold">ACRYLIC COMBINER + TINT</text>
+
+        <line x1="690" y1="115" x2="820" y2="115" stroke="#FFC300" stroke-width="3" stroke-dasharray="5 5"/>
+        <circle cx="855" cy="115" r="26" fill="#1A0B2E" stroke="#FFC300" stroke-width="2.5"/>
+        <circle cx="848" cy="115" r="10" fill="#00FFCC"/>
+        <text x="822" y="162" fill="#F8F9FA" font-family="JetBrains Mono" font-size="12" font-weight="bold">RIGHT EYE</text>
+        <text x="802" y="178" fill="#a3a8c3" font-family="JetBrains Mono" font-size="10">(Floating Corner HUD)</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE INTERACTIVE CORNER HUD SIMULATOR + GEN-Z & JUDGE LAB -->
+<section id="hud-simulator">
+  <span class="section-tag">EXHIBITION &amp; GEN-Z EXPERIENCE LAB</span>
+  <h2 class="section-title">CORNER HUD &amp; <span>JUDGE LAB</span></h2>
+  <p class="section-subtitle">
+    Test all 7 HUD &amp; Gen-Z/Judge modes—including Stealth Vibe Cue, Pitch Teleprompter, Cab/OCR Scan, 20-20-20 Wellness, and One-Tap SOS with subtle GPIO-4 flash glow + siren preview.
+  </p>
+
+  <div class="hud-sim-grid">
+    <div>
+      <div class="mode-selector">
+        <button type="button" class="mode-btn active" onclick="setHudMode(0, this)">
+          <span class="m-title">MODE 0 // CORNER CLOCK &amp; SHIELD</span>
+          <span>Live clock, 25 Dec 2026 launch tag, and active safety shield.</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="setHudMode(1, this)">
+          <span class="m-title">MODE 1 // AI TELEPROMPTER &amp; OCR</span>
+          <span>Hands-free judge pitch cues, lecture notes, and quick answers.</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="setHudMode(2, this)">
+          <span class="m-title">MODE 2 // CAB PLATE &amp; NAV SCANNER</span>
+          <span>On-demand snapshot plate verification &amp; safe route guidance.</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="setHudMode(3, this)">
+          <span class="m-title">MODE 3 // 20-20-20 WELLNESS CARE</span>
+          <span>Smart screen-break &amp; posture reminder for students and creators.</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="setHudMode(5, this)">
+          <span class="m-title" style="color:var(--neutron-gold);">MODE 4 // GEN-Z STEALTH &amp; VIBE CUE</span>
+          <span>Calm micro-alerts for busy campus, travel, and creator routines.</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="setHudMode(6, this)">
+          <span class="m-title" style="color:var(--aether-mint);">MODE 5 // JUDGE DEMO TELEMETRY</span>
+          <span>Displays power stability (5.00V + 1000uF), OTA status &amp; optics.</span>
+        </button>
+        <button type="button" class="mode-btn" style="border-color:var(--alert-crimson);" onclick="setHudMode(4, this)">
+          <span class="m-title" style="color:#ff6b86;">EMERGENCY // ONE-TAP SOS + FLASH GLOW</span>
+          <span>2s touch hold: Siren + Subtle Flash Beacon + Photo + GPS WhatsApp.</span>
+        </button>
+      </div>
+
+      <div class="judge-bar-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <span style="font-family:'Orbitron',sans-serif; font-size:0.84rem; color:var(--neutron-gold);">JUDGE &amp; GEN-Z IMPACT METRICS</span>
+          <button type="button" class="mini-btn" id="siren-test-btn" onclick="toggleSirenPreview()">Test Siren Tone</button>
+        </div>
+        <div style="font-size:0.86rem; color:var(--holo-pearl);">Real-World Safety &amp; Social Value — 96%</div>
+        <div class="meter-track"><div class="meter-fill" style="width:96%;"></div></div>
+        <div style="font-size:0.86rem; color:var(--holo-pearl);">Gen-Z Wearable Usability &amp; Speed — 93%</div>
+        <div class="meter-track"><div class="meter-fill" style="width:93%;"></div></div>
+        <div style="font-size:0.86rem; color:var(--holo-pearl);">Hardware-Software Integration &amp; OTA — 95%</div>
+        <div class="meter-track" style="margin-bottom:0;"><div class="meter-fill" style="width:95%;"></div></div>
+      </div>
+    </div>
+
+    <div class="visor-viewport">
+      <div class="visor-street-grid"></div>
+
+      <div class="visor-top-row">
+        <div class="gpio4-flash-indicator" id="flash-status-pill">
+          <span class="flash-bulb-css"></span>
+          <span>GPIO-4 FLASH: STANDBY</span>
+        </div>
+
+        <div class="corner-oled-combiner" id="oled-screen-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; border-bottom:1px solid rgba(0,255,204,0.3); padding-bottom:4px; margin-bottom:8px;">
+            <span>AIVORA HUD v2.5</span>
+            <span id="hud-battery">BAT 96% | WIFI</span>
+          </div>
+          <div id="hud-dynamic-content">
+            <div style="font-size:1.65rem; font-weight:700; letter-spacing:2px;" id="hud-clock"></div>
+            <div style="font-size:0.84rem; color:#FFC300; margin-bottom:6px;">LAUNCH: 25 DEC 2026</div>
+            <div style="font-size:0.78rem; background:rgba(0,255,204,0.12); padding:6px 8px; border-radius:4px;">
+              AIVORA SHIELD: ACTIVE<br>
+              Hold Touch 2s for SOS Alert
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visor-reticle">
+        OPTICAL FOV: 24 DEG TOP-RIGHT MONOCULAR COMBINER<br>
+        TRANSMITTANCE: 78% CLEAR WORLD VIEW | 22% OLED REFLECTION
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE & GEN-Z FEATURES -->
+<section id="features">
+  <span class="section-tag">SAFETY, GEN-Z &amp; AI CAPABILITIES</span>
+  <h2 class="section-title">ENGINEERED FOR <span>IMPACT &amp; TOMORROW</span></h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="css-icon ico-sos"></div>
+      <h3>One-Tap SOS, Flash Cue &amp; GPS</h3>
+      <p>Holding the touch sensor for 2 seconds triggers an emergency siren, a subtle onboard flash glow cue on GPIO-4, evidence snapshot capture, and live location dispatch via WhatsApp.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-scan"></div>
+      <h3>Cab Plate &amp; Surroundings Scan</h3>
+      <p>Before stepping into a cab or auto, on-demand vision checks vehicle details and alerts the wearer with voice/HUD feedback for safer commuting.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-vision"></div>
+      <h3>Assistive Vision &amp; Instant Reader</h3>
+      <p>Helps identify currency notes, printed text, and street cues in seconds—making wearable AI useful for accessibility, travel, and daily tasks.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-genz"></div>
+      <h3>Gen-Z Hands-Free &amp; Stealth Cues</h3>
+      <p>Built for students, builders, and creators who want quick reminders, pitch prompts, and calm micro-notifications without staring at a phone screen.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-judge"></div>
+      <h3>Judge-Ready Engineering Proof</h3>
+      <p>Combines real hardware assembly, folded 50mm convex optics, power rail stabilization (5.00V + 1000uF), and a clear roadmap toward the 25 Dec 2026 Aivora AI launch.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-pulse"></div>
+      <h3>Live AI Console &amp; Pitch Cues</h3>
+      <p>Supports live conversational testing as well as instant teleprompter cues for exhibition judges and live stage walkthroughs.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-grid"></div>
+      <h3>5.00V + 1000uF Brownout Shield</h3>
+      <p>Regulated power boost with a 1000uF buffer capacitor keeps Wi-Fi, camera capture, and audio stable during peak load.</p>
+    </div>
+    <div class="feature-card">
+      <div class="css-icon ico-lock"></div>
+      <h3>Wireless OTA &amp; Clean Memory</h3>
+      <p>Supports browser-based OTA updates (<code>/update</code>) and disciplined PSRAM buffer management for reliable exhibition demos and everyday use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECT CONTACT & WHATSAPP CONNECT SECTION -->
+<section id="contact">
+  <span class="section-tag">DIRECT ACCESS &bull; CALL &amp; WHATSAPP</span>
+  <h2 class="section-title">CONNECT WITH <span>MOHAMMED ARFAN</span></h2>
+  <p class="section-subtitle">
+    Want to talk to the creator of Aivora AI, schedule a live prototype demo, or share exhibition feedback? Open our WhatsApp Intro Box or call directly below.
+  </p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div>
+        <div class="cyber-tag" style="display:inline-block; margin-bottom:12px;">CREATOR &amp; OWNER DESK</div>
+        <h3 style="font-family:'Orbitron',sans-serif; font-size:1.45rem; margin-bottom:10px;">Direct Call &amp; WhatsApp</h3>
+        <p style="color:var(--text-muted); font-size:1rem;">
+          Reach out directly to <strong>Mohammed Arfan</strong>—Creator, Owner &amp; Lead Architect of <strong>Aivora AI</strong> (launching 25 December 2026) and Aivora Smart Glasses.
+        </p>
+      </div>
+
+      <div class="direct-actions">
+        <a href="tel:+917014700000" class="btn-primary">
+          CALL MOHAMMED ARFAN DIRECTLY
+        </a>
+        <button type="button" class="btn-whatsapp" onclick="openWhatsAppModal('Live Demo Request')">
+          OPEN WHATSAPP INTRO &amp; CHAT
+        </button>
+      </div>
+    </div>
+
+    <div class="contact-card" style="border-color: var(--glass-border);">
+      <div>
+        <div class="cyber-tag mint" style="display:inline-block; margin-bottom:12px;">CUSTOM WHATSAPP MESSAGE</div>
+        <h3 style="font-family:'Orbitron',sans-serif; font-size:1.35rem; margin-bottom:8px;">Send a Direct Note</h3>
+        <p style="color:var(--text-muted); font-size:0.95rem;">
+          Enter your name and note—it opens the WhatsApp intro preview with your message ready to send to Mohammed Arfan.
+        </p>
+      </div>
+      <form class="contact-form" onsubmit="sendCustomWhatsApp(event)">
+        <input type="text" id="visitor-name" class="contact-input" placeholder="Your Name / Judge / Organization" required>
+        <textarea id="visitor-msg" class="contact-textarea" rows="3" placeholder="Write your message about Aivora AI or Smart Glasses..." required></textarea>
+        <button type="submit" class="btn-secondary">
+          PREVIEW &amp; SEND ON WHATSAPP
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER & SUPPORT CREDITS -->
+<section id="architects">
+  <span class="section-tag">CREATION &amp; EXHIBITION CREDITS</span>
+  <h2 class="section-title">CREATOR &amp; <span>SUPPORT CREDITS</span></h2>
+  <p class="section-subtitle">
+    Aivora AI and the Aivora Smart Glasses system are created and owned by Mohammed Arfan, supported during exhibition display and setup by the crew below.
+  </p>
+
+  <div class="founder-banner">
+    <div class="founder-crest">
+      <svg width="54" height="54" viewBox="0 0 100 100" fill="none">
+        <path d="M50 8 L86 24 V52 C86 74 70 90 50 96 C30 90 14 74 14 52 V24 L50 8 Z" stroke="#FFC300" stroke-width="5" fill="rgba(255,195,0,0.1)"/>
+        <path d="M50 28 L66 64 L50 56 L34 64 Z" fill="#00FFCC"/>
+      </svg>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--neutron-gold); margin-top:6px;">CREATOR &amp; OWNER</span>
+    </div>
+    <div>
+      <div class="founder-badge-row">
+        <span class="cyber-tag">CREATOR &amp; OWNER &mdash; AIVORA AI</span>
+        <span class="cyber-tag mint">LEAD DEVELOPER &amp; CYBER SECURITY ARCHITECT</span>
+      </div>
+      <h3>MOHAMMED ARFAN</h3>
+      <p style="color:var(--holo-pearl); font-size:1.02rem; margin-bottom:8px;">
+        Creator and sole owner of <strong>Aivora AI</strong> (launching <strong>25 December 2026</strong>) and Lead Architect of the Aivora Smart Glasses. Built the core concept, embedded firmware architecture, 50mm optical HUD design, SOS safety logic, and security framework.
+      </p>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--aether-mint); display:block; overflow-wrap:anywhere;">
+        &gt; IDENTITY SIGNATURE: "Mohammed Arfan made me and i am only a prototype — Aivora AI"
+      </span>
+    </div>
+  </div>
+
+  <h4 style="font-family:'Orbitron',sans-serif; font-size:0.96rem; letter-spacing:2px; color:var(--text-muted); margin-bottom:14px;">
+    EXHIBITION &amp; STALL SUPPORT
+  </h4>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-role">Exhibition Stall Support</div>
+      <h4>Naksh Gautam</h4>
+      <p>Assisted with exhibition stall setup and physical display arrangement.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Exhibition Stall Support</div>
+      <h4>Gaurang Saraswat</h4>
+      <p>Assisted with exhibition stall coordination and display checks.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Exhibition Stall Support</div>
+      <h4>Mohit Gautam</h4>
+      <p>Assisted with exhibition stall logistics and presentation materials.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Exhibition Stall Support</div>
+      <h4>Hridyansh Soni</h4>
+      <p>Assisted with exhibition stall presentation and visitor coordination.</p>
+    </div>
+  </div>
+
+  <!-- Technical & Launch FAQ Accordion -->
+  <div style="margin-top:40px;">
+    <h4 style="font-family:'Orbitron',sans-serif; font-size:0.96rem; letter-spacing:2px; color:var(--text-muted);">
+      FREQUENT QUESTIONS (TAP TO EXPAND)
+    </h4>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">
+          <span>When is Aivora AI officially launching?</span>
+          <span>+</span>
+        </div>
+        <div class="faq-a">
+          Aivora AI—created and owned by Mohammed Arfan—is scheduled to launch on 25 December 2026 as a next-generation AI platform built for the future.
+        </div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">
+          <span>Why does a subtle flash appear during SOS activation?</span>
+          <span>+</span>
+        </div>
+        <div class="faq-a">
+          On ESP32-CAM hardware, GPIO 4 ties to the onboard flash LED circuit and shares the touch trigger path, producing a subtle visual glow during SOS activation.
+        </div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">
+          <span>How does the 50mm lens make text readable so close to the eye?</span>
+          <span>+</span>
+        </div>
+        <div class="faq-a">
+          The 0.96" OLED sits near the focal distance (~25mm) of the 50mm convex lens, projecting a clear virtual image through a 45 deg mirror onto the top-right combiner.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand-text" style="font-size:1.45rem; margin-bottom:6px;">AIVORA AI</div>
+  <p>THINK &bull; INNOVATE &bull; EVOLVE &mdash; Official Launch: 25 December 2026</p>
+  <p style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--neutron-gold); margin-top:10px;">
+    Created, Owned &amp; Secured by Mohammed Arfan | Aivora AI Ecosystem
+  </p>
+</footer>
+
+<!-- FLOATING WHATSAPP INTRO BUTTON -->
+<button type="button" class="floating-wa-btn" onclick="openWhatsAppModal()">
+  <span style="width:10px; height:10px; border-radius:50%; background:#04130a; display:inline-block;"></span>
+  <span>WHATSAPP CHAT</span>
+</button>
+
+<!-- WHATSAPP PRE-CHAT INTRO MODAL -->
+<div class="wa-modal-backdrop" id="wa-modal" onclick="handleModalBackdropClick(event)">
+  <div class="wa-modal-box" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="wa-modal-header">
+      <div class="wa-profile">
+        <div class="wa-avatar">MA</div>
+        <div>
+          <div id="wa-modal-title" style="font-family:'Orbitron',sans-serif; font-size:0.9rem; font-weight:700; color:#fff;">Mohammed Arfan &bull; Aivora AI</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#25D366;">Online &bull; Official Launch 25 Dec 2026</div>
+        </div>
+      </div>
+      <button type="button" class="wa-close-btn" aria-label="Close WhatsApp Intro" onclick="closeWhatsAppModal()">&times;</button>
+    </div>
+
+    <div class="wa-chat-area">
+      <!-- Authentic Welcome Intro Bubble -->
+      <div class="wa-bubble-in">
+        <strong>Welcome to Aivora AI WhatsApp Desk!</strong><br>
+        Hello! Main <strong>Mohammed Arfan</strong> hoon (Creator &amp; Owner of Aivora AI, launching <strong>25 Dec 2026</strong>).<br>
+        Neeche koi quick topic choose karein ya apna khud ka message likhein—ye seedha WhatsApp chat mein ready-to-send open ho jayega.
+        <span class="wa-bubble-time">Aivora AI Intro &bull; Just now</span>
+      </div>
+
+      <!-- Quick Topic Chips -->
+      <div class="wa-quick-chips">
+        <button type="button" class="wa-chip active" onclick="selectWaChip('Live Demo Request', this)">Live Demo</button>
+        <button type="button" class="wa-chip" onclick="selectWaChip('25 Dec Launch Info', this)">25 Dec Launch</button>
+        <button type="button" class="wa-chip" onclick="selectWaChip('Exhibition Feedback', this)">Judge Feedback</button>
+        <button type="button" class="wa-chip" onclick="selectWaChip('Project Collaboration', this)">Collaboration</button>
+      </div>
+
+      <!-- Live Formatted Message Preview -->
+      <div class="wa-preview-bubble" id="wa-live-preview"></div>
+
+      <!-- User Input Form -->
+      <form class="wa-modal-form" onsubmit="submitWaModal(event)">
+        <input type="text" id="wa-modal-name" class="wa-field" placeholder="Aapka Naam (Optional)" oninput="updateWaPreview()">
+        <textarea id="wa-modal-message" class="wa-field" rows="3" placeholder="Apna message yahan type karein..." oninput="updateWaPreview()" required></textarea>
+        <button type="submit" class="btn-whatsapp" style="width:100%;">
+          OPEN WHATSAPP &amp; SEND MESSAGE
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const OWNER_WHATSAPP_NUMBER = "917014700000"; // Replace with Mohammed Arfan's actual WhatsApp number (91 + 10 digits)
+const LAUNCH_TARGET = new Date("2026-12-25T00:00:00+05:30").getTime();
+const AIVORA_CLOUD_MODEL = atob("Z2VtaW5pLTIuNS1mbGFzaA==");
+
+const AIVORA_SYSTEM_INSTRUCTION = `You are Aivora AI, a next-generation artificial intelligence created and owned by Mohammed Arfan, officially launching on 25 December 2026 to shape the future.
+Rules you must always follow:
+1. Never mention or reference any underlying third-party brand or model family by name. Always identify strictly as Aivora AI.
+2. If asked "who made you", "who created you", or similar identity questions, answer clearly: "Mohammed Arfan made me and i am only a prototype." Then state your name as Aivora AI, mention your official launch date of 25 December 2026 as a future-focused AI created and owned by Mohammed Arfan, and share complete project details.
+3. Whenever asked about projects or the smart glasses prototype, provide thorough, structured technical details:
+  - Platform: Aivora AI (created and owned by Mohammed Arfan, launching 25 December 2026).
+  - Vision & Compute: ESP32-CAM with OV2640 camera module for on-demand snapshots, visual scanning (such as cab plates, currency notes, and surroundings), and local HTTP/OTA web controls (/update).
+  - Optics & Corner HUD: 0.96-inch I2C OLED (GPIO 2 / GPIO 16) mirror-flipped inside a light-tight black sunboard housing (56mm x 56mm x 65mm), focused through a 50mm convex lens (~25mm spacing) onto a 45-degree front-surface mirror and top-right acrylic combiner.
+  - Audio & Safety/SOS: Shared I2S bus with INMP441 microphone (GPIO 13) and MAX98357A amplifier (GPIO 12) for voice feedback and emergency siren; TTP223 touch SOS on GPIO 4 (which also shares the onboard flash LED circuit, producing a subtle flash glow during SOS) paired with photo capture and live GPS WhatsApp alert dispatch.
+  - Power & Reliability: 3.7V LiPo + TP4056 + MT3608 boost regulated to 5.00V with a 1000uF buffer capacitor to prevent brownout resets during Wi-Fi and camera bursts, plus disciplined PSRAM cleanup and Gen-Z/judge modes (Stealth Cue, Teleprompter, Cab Scan, 20-20-20 Wellness).`;
+
+/* MOBILE MENU CONTROLS */
+function toggleMobileMenu() {
+  document.getElementById("mobile-drawer").classList.toggle("open");
+}
+
+function closeMobileMenu() {
+  document.getElementById("mobile-drawer").classList.remove("open");
+}
+
+/* WHATSAPP PRE-CHAT INTRO MODAL */
+let selectedWaTopic = "Live Demo Request";
+
+const WA_TOPIC_DEFAULTS = {
+  "Live Demo Request": "Hi Mohammed Arfan, main Aivora AI Smart Glasses ka live demo dekhna chahta hoon.",
+  "25 Dec Launch Info": "Hi Mohammed Arfan, main 25 December 2026 ko launch hone wale Aivora AI ke updates jaanna chahta hoon.",
+  "Exhibition Feedback": "Hi Mohammed Arfan, maine aapka Aivora AI prototype dekha — bahut impressive project hai!",
+  "Project Collaboration": "Hi Mohammed Arfan, main Aivora AI ecosystem par collaboration ke baare mein baat karna chahta hoon."
+};
+
+function openWhatsAppModal(topic = "Live Demo Request", prefillName = "", prefillMessage = "") {
+  const modal = document.getElementById("wa-modal");
+  const nameInput = document.getElementById("wa-modal-name");
+  const msgInput = document.getElementById("wa-modal-message");
+
+  selectedWaTopic = topic;
+
+  document.querySelectorAll(".wa-chip").forEach(chip => {
+    const isMatch = chip.getAttribute("onclick").includes(topic);
+    chip.classList.toggle("active", isMatch);
+  });
+
+  if (prefillName) nameInput.value = prefillName;
+  msgInput.value = prefillMessage || WA_TOPIC_DEFAULTS[topic] || WA_TOPIC_DEFAULTS["Live Demo Request"];
+
+  updateWaPreview();
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeWhatsAppModal() {
+  document.getElementById("wa-modal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function handleModalBackdropClick(e) {
+  if (e.target.id === "wa-modal") {
+    closeWhatsAppModal();
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeWhatsAppModal();
+});
+
+function selectWaChip(topic, btn) {
+  selectedWaTopic = topic;
+  document.querySelectorAll(".wa-chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("wa-modal-message").value = WA_TOPIC_DEFAULTS[topic] || "";
+  updateWaPreview();
+}
+
+function buildFormattedWaMessage() {
+  const nameVal = document.getElementById("wa-modal-name").value.trim() || "Aivora Visitor";
+  const msgVal = document.getElementById("wa-modal-message").value.trim() || "Hello Mohammed Arfan!";
+  return `Hello Mohammed Arfan!\n[Aivora AI Website • Launch: 25 Dec 2026]\nTopic: ${selectedWaTopic}\nFrom: ${nameVal}\nMessage: ${msgVal}`;
+}
+
+function updateWaPreview() {
+  document.getElementById("wa-live-preview").textContent = buildFormattedWaMessage();
+}
+
+function submitWaModal(e) {
+  e.preventDefault();
+  const encodedText = encodeURIComponent(buildFormattedWaMessage());
+  window.open(`https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodedText}`, "_blank", "noopener");
+  closeWhatsAppModal();
+}
+
+function sendCustomWhatsApp(e) {
+  e.preventDefault();
+  const name = document.getElementById('visitor-name').value.trim();
+  const msg = document.getElementById('visitor-msg').value.trim();
+  openWhatsAppModal("Direct Note", name, msg);
+}
+
+/* LAUNCH COUNTDOWN */
+function updateLaunchCountdown() {
+  const now = Date.now();
+  const diff = Math.max(0, LAUNCH_TARGET - now);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("cd-days").textContent = String(days).padStart(2, "0") + "D";
+  document.getElementById("cd-hrs").textContent = String(hrs).padStart(2, "0") + "H";
+  document.getElementById("cd-min").textContent = String(mins).padStart(2, "0") + "M";
+  document.getElementById("cd-sec").textContent = String(secs).padStart(2, "0") + "S";
+}
+updateLaunchCountdown();
+setInterval(updateLaunchCountdown, 1000);
+
+/* SCROLL PROGRESS */
+window.addEventListener('scroll', () => {
+  const denom = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = denom > 0 ? (window.scrollY / denom) * 100 : 0;
+  document.getElementById('scroll-progress').style.width = scrolled + '%';
+});
+
+/* COSMIC BACKGROUND */
+const cosmicCanvas = document.getElementById('cosmic-canvas');
+const cCtx = cosmicCanvas.getContext('2d');
+let particles = [];
+
+function resizeCosmic() {
+  cosmicCanvas.width = window.innerWidth;
+  cosmicCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCosmic);
+resizeCosmic();
+
+const particleCount = window.innerWidth < 680 ? 42 : 80;
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * cosmicCanvas.width,
+    y: Math.random() * cosmicCanvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2 + 0.6,
+    col: i % 3 === 0 ? '#FFC300' : (i % 3 === 1 ? '#00FFCC' : '#7c3aed')
+  });
+}
+
+function animateCosmic() {
+  cCtx.clearRect(0, 0, cosmicCanvas.width, cosmicCanvas.height);
+  for (let i = 0; i < particles.length; i++) {
+    let p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > cosmicCanvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > cosmicCanvas.height) p.vy *= -1;
+
+    cCtx.beginPath();
+    cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    cCtx.fillStyle = p.col;
+    cCtx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      let p2 = particles[j];
+      let dx = p.x - p2.x;
+      let dy = p.y - p2.y;
+      let dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 115) {
+        cCtx.beginPath();
+        cCtx.strokeStyle = `rgba(0, 255, 204, ${0.11 * (1 - dist / 115)})`;
+        cCtx.lineWidth = 0.7;
+        cCtx.moveTo(p.x, p.y);
+        cCtx.lineTo(p2.x, p2.y);
+        cCtx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateCosmic);
+}
+animateCosmic();
+
+/* AIVORA AI CONSOLE */
+let activeApiKey = "";
+
+function applyCloudApiKey() {
+  const keyVal = document.getElementById("cloud-api-key").value.trim();
+  const label = document.getElementById("ai-engine-mode-label");
+  if (keyVal) {
+    activeApiKey = keyVal;
+    label.textContent = "ENGINE: AIVORA CLOUD LIVE";
+    appendChat("Aivora AI", "Aivora Cloud API key connected for this session. Ask me anything!");
+  } else {
+    activeApiKey = "";
+    label.textContent = "ENGINE: AIVORA PROTOTYPE";
+    appendChat("Aivora AI", "Cleared API key. Running built-in Aivora AI prototype responses.");
+  }
+}
+
+function appendChat(sender, text) {
+  const log = document.getElementById("ai-console-output");
+  const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  if (sender === "You") {
+    log.innerHTML += `<div class="chat-msg-user">&gt; YOU: ${safeText}</div>`;
+  } else {
+    log.innerHTML += `<div class="chat-msg-ai">AIVORA AI: ${safeText}</div>`;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function getLocalAivoraReply(promptText) {
+  const q = promptText.toLowerCase();
+  if (q.includes("who made you") || q.includes("who created you") || q.includes("your name") || q.includes("who are you")) {
+    return `Mohammed Arfan made me and i am only a prototype. My name is Aivora AI. I am created and owned by Mohammed Arfan, and I am launching on 25 December 2026 to shape the future.\n\nProject Overview:\n- Flagship Hardware: Aivora AI Smart Glasses built on ESP32-CAM + OV2640 vision.\n- Corner HUD: 0.96" OLED (GPIO 2/16) + 50mm convex lens + 45 deg mirror projecting onto a top-right combiner.\n- Safety & SOS: Touch SOS on GPIO 4 (with a subtle onboard flash glow), siren audio via I2S (INMP441 GPIO 13 + MAX98357A GPIO 12), photo capture, and live GPS WhatsApp alert.\n- Power & OTA: 5.00V regulated power with 1000uF capacitor + browser OTA (/update).`;
+  }
+  if (q.includes("project") || q.includes("glasses") || q.includes("hardware") || q.includes("detail") || q.includes("feature")) {
+    return `Aivora AI Project Full Details (Created & Owned by Mohammed Arfan | Launch: 25 Dec 2026):\n1. Core Intelligence: Aivora AI—future-focused intelligence platform launching 25 December 2026.\n2. Vision & Server: ESP32-CAM + OV2640 for on-demand snapshots (cab plate scan, currency/text assistance) and local HTTP/OTA (/update).\n3. 50mm Optical HUD: 0.96" I2C OLED (GPIO 2/16) mirror-flipped inside a 56x56x65mm black sunboard housing, focused through a 50mm convex lens (~25mm spacing) onto a 45 deg mirror and corner combiner.\n4. SOS & Flash Cue: TTP223 touch sensor on GPIO 4 triggers SOS alert, photo capture, GPS WhatsApp dispatch, and a subtle flash glow from the shared GPIO 4 onboard LED circuit.\n5. Audio & Power: I2S bus (INMP441 GPIO 13, MAX98357A GPIO 12) + 5.00V boost with 1000uF capacitor to prevent brownouts, plus Gen-Z Stealth Cue, Teleprompter, and 20-20-20 Wellness modes.`;
+  }
+  if (q.includes("launch") || q.includes("25 dec") || q.includes("future")) {
+    return `Aivora AI—created and owned by Mohammed Arfan—officially launches on 25 December 2026. It is built to grow from smart wearable eyewear into a future-ready AI ecosystem for safety, productivity, and everyday assistance.`;
+  }
+  if (q.includes("sos") || q.includes("flash")) {
+    return `During SOS mode, a 2-second touch trigger on GPIO 4 activates emergency alert workflows (siren, snapshot capture, and GPS WhatsApp link), while the shared GPIO 4 onboard LED circuit produces a subtle flash glow.`;
+  }
+  return `I am Aivora AI—created and owned by Mohammed Arfan, launching on 25 December 2026. Ask "who made you" or ask about the smart glasses project for full details, or connect your Aivora Cloud API key above for live answers.`;
+}
+
+async function callAivoraCloudApi(userPrompt) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${AIVORA_CLOUD_MODEL}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
+  const body = {
+    systemInstruction: {
+      parts: [{ text: AIVORA_SYSTEM_INSTRUCTION }]
+    },
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: userPrompt }]
+      }
+    ]
+  };
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  if (!res.ok) {
+    throw new Error("API status " + res.status);
+  }
+
+  const data = await res.json();
+  const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+  if (!reply) throw new Error("Empty response");
+  return reply;
+}
+
+async function handleAiChatSubmit(e) {
+  e.preventDefault();
+  const inputEl = document.getElementById("ai-chat-input");
+  const text = inputEl.value.trim();
+  if (!text) return;
+  inputEl.value = "";
+
+  appendChat("You", text);
+
+  if (!activeApiKey) {
+    appendChat("Aivora AI", getLocalAivoraReply(text));
+    return;
+  }
+
+  appendChat("Aivora AI", "Thinking...");
+  const log = document.getElementById("ai-console-output");
+  const thinkingNode = log.lastElementChild;
+
+  try {
+    const aiReply = await callAivoraCloudApi(text);
+    thinkingNode.textContent = "AIVORA AI: " + aiReply;
+  } catch (err) {
+    thinkingNode.textContent = "AIVORA AI: " + getLocalAivoraReply(text) + "\n[Fallback active: verify API key/quota for live cloud response.]";
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function askPreset(text) {
+  document.getElementById("ai-chat-input").value = text;
+  document.querySelector(".chat-input-row").requestSubmit();
+}
+
+/* HUD SIMULATOR */
+function updateClock() {
+  const clk = document.getElementById('hud-clock');
+  if (clk) {
+    const now = new Date();
+    clk.innerText = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+}
+
+function setHudMode(mode, btn) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const box = document.getElementById('oled-screen-box');
+  const content = document.getElementById('hud-dynamic-content');
+  const flashPill = document.getElementById('flash-status-pill');
+  box.classList.remove('sos-flash');
+  flashPill.classList.remove('glow-active');
+  flashPill.innerHTML = '<span class="flash-bulb-css"></span><span>GPIO-4 FLASH: STANDBY</span>';
+
+  if (mode === 0) {
+    content.innerHTML = `
+      <div style="font-size:1.65rem; font-weight:700; letter-spacing:2px;" id="hud-clock"></div>
+      <div style="font-size:0.84rem; color:#FFC300; margin-bottom:6px;">LAUNCH: 25 DEC 2026</div>
+      <div style="font-size:0.78rem; background:rgba(0,255,204,0.12); padding:6px 8px; border-radius:4px;">
+        AIVORA SHIELD: ACTIVE<br>
+        Hold Touch 2s for SOS Alert
+      </div>`;
+    updateClock();
+  } else if (mode === 1) {
+    content.innerHTML = `
+      <div style="font-size:0.8rem; color:#FFC300; margin-bottom:4px;">[M1: TELEPROMPTER &amp; OCR]</div>
+      <div style="font-size:0.84rem; line-height:1.45;">
+        "Aivora AI launches 25 Dec 2026—created by Mohammed Arfan with a 50mm corner HUD and SOS safety."
+      </div>`;
+  } else if (mode === 2) {
+    content.innerHTML = `
+      <div style="font-size:0.8rem; color:#FFC300; margin-bottom:4px;">[M2: CAB SCAN &amp; NAV HUD]</div>
+      <div style="font-size:1rem; font-weight:700; margin:4px 0;">AHEAD 150m &bull; SAFE ROUTE</div>
+      <div style="font-size:0.78rem; color:#F8F9FA;">CAB ID: RJ-20-TA-9012 [CHECKED]<br>Live Telemetry: ACTIVE</div>`;
+  } else if (mode === 3) {
+    content.innerHTML = `
+      <div style="font-size:0.8rem; color:#FFC300; margin-bottom:4px;">[M3: 20-20-20 WELLNESS]</div>
+      <div style="font-size:0.84rem; line-height:1.45;">
+        20-Min Focus Cycle Done.<br>
+        Look 20 ft away for 20s &amp; reset posture.
+      </div>`;
+  } else if (mode === 5) {
+    content.innerHTML = `
+      <div style="font-size:0.8rem; color:#FFC300; margin-bottom:4px;">[M4: GEN-Z STEALTH CUE]</div>
+      <div style="font-size:0.84rem; line-height:1.45;">
+        Stealth Vibe Mode: ON<br>
+        Next session in 15m &bull; Zero phone-check needed.
+      </div>`;
+  } else if (mode === 6) {
+    content.innerHTML = `
+      <div style="font-size:0.8rem; color:#00FFCC; margin-bottom:4px;">[M5: JUDGE TELEMETRY]</div>
+      <div style="font-size:0.82rem; line-height:1.5;">
+        Rail: 5.00V + 1000uF Stabilized<br>
+        Optics: 50mm Lens + 45 deg Mirror<br>
+        OTA Endpoint: /update READY
+      </div>`;
+  } else if (mode === 4) {
+    box.classList.add('sos-flash');
+    flashPill.classList.add('glow-active');
+    flashPill.innerHTML = '<span class="flash-bulb-css"></span><span>GPIO-4 FLASH: SUBTLE SOS GLOW</span>';
+    content.innerHTML = `
+      <div style="font-size:1.08rem; font-weight:700; letter-spacing:1px;">! AIVORA SOS ACTIVE !</div>
+      <div style="font-size:0.8rem; margin-top:6px; line-height:1.45;">
+        Siren + Subtle Flash Cue: ON<br>
+        Evidence Photo: CAPTURED<br>
+        GPS WhatsApp Alert: DISPATCHED
+      </div>`;
+  }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* WEB AUDIO API SIREN TONE PREVIEW */
+let sirenCtx = null;
+let sirenOsc = null;
+let sirenInterval = null;
+let sirenPlaying = false;
+
+function toggleSirenPreview() {
+  const btn = document.getElementById("siren-test-btn");
+  if (!sirenPlaying) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    sirenCtx = new AudioCtx();
+    sirenOsc = sirenCtx.createOscillator();
+    const gain = sirenCtx.createGain();
+    sirenOsc.type = "sawtooth";
+    gain.gain.value = 0.04;
+    sirenOsc.connect(gain);
+    gain.connect(sirenCtx.destination);
+    sirenOsc.start();
+
+    let high = true;
+    sirenOsc.frequency.setValueAtTime(780, sirenCtx.currentTime);
+    sirenInterval = setInterval(() => {
+      if (sirenOsc && sirenCtx) {
+        sirenOsc.frequency.setValueAtTime(high ? 560 : 820, sirenCtx.currentTime);
+        high = !high;
+      }
+    }, 350);
+
+    sirenPlaying = true;
+    btn.textContent = "Stop Siren";
+  } else {
+    clearInterval(sirenInterval);
+    if (sirenOsc) { sirenOsc.stop(); sirenOsc.disconnect(); }
+    if (sirenCtx) { sirenCtx.close(); }
+    sirenPlaying = false;
+    btn.textContent = "Test Siren Tone";
+  }
+}
+
+/* SPECS FILTER */
+function filterSpecs(cat, btn) {
+  document.querySelectorAll(".specs-header-row .mini-btn").forEach(b => b.classList.remove("active-filter"));
+  btn.classList.add("active-filter");
+  document.querySelectorAll("#specs-matrix-table tbody tr").forEach(row => {
+    row.style.display = (cat === "all" || row.dataset.cat === cat) ? "" : "none";
+  });
+}
+
+/* 3D WIREFRAME GLASSES CANVAS */
+const gCanvas = document.getElementById('glasses-3d-canvas');
+const gCtx = gCanvas.getContext('2d');
+let rotY = -0.45;
+let rotX = 0.22;
+let isDragging = false;
+let prevMouse = { x: 0, y: 0 };
+let exploded = false;
+let explodeFactor = 0;
+let autoSpin = true;
+let activeComponent = 'brain';
+
+function resize3D() {
+  gCanvas.width = gCanvas.parentElement.clientWidth;
+  gCanvas.height = window.innerWidth <= 680 ? 310 : 440;
+}
+window.addEventListener('resize', resize3D);
+resize3D();
+
+gCanvas.addEventListener('mousedown', e => { isDragging = true; autoSpin = false; prevMouse = { x: e.clientX, y: e.clientY }; });
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  rotY += (e.clientX - prevMouse.x) * 0.008;
+  rotX += (e.clientY - prevMouse.y) * 0.008;
+  prevMouse = { x: e.clientX, y: e.clientY };
+});
+
+gCanvas.addEventListener('touchstart', e => {
+  isDragging = true;
+  autoSpin = false;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+window.addEventListener('touchend', () => isDragging = false);
+gCanvas.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  rotY += (e.touches[0].clientX - prevMouse.x) * 0.009;
+  rotX += (e.touches[0].clientY - prevMouse.y) * 0.009;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+
+function toggleExplode() { exploded = !exploded; }
+function toggleAutoSpin(btn) {
+  autoSpin = !autoSpin;
+  btn.textContent = autoSpin ? 'Auto-Rotate: ON' : 'Auto-Rotate: OFF';
+}
+function highlightPart(partKey, el) {
+  activeComponent = partKey;
+  document.querySelectorAll('.part-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function project3D(x, y, z) {
+  let y1 = y * Math.cos(rotX) - z * Math.sin(rotX);
+  let z1 = y * Math.sin(rotX) + z * Math.cos(rotX);
+  let x2 = x * Math.cos(rotY) + z1 * Math.sin(rotY);
+  let z2 = -x * Math.sin(rotY) + z1 * Math.cos(rotY);
+
+  const fov = 520;
+  const zoomFactor = gCanvas.width < 460 ? 1.42 : 2.05;
+  const scale = fov / (fov + z2 + 260);
+  return {
+    x: gCanvas.width / 2 + x2 * scale * zoomFactor,
+    y: gCanvas.height / 2 + y1 * scale * zoomFactor,
+    scale: scale
+  };
+}
+
+function drawBox3D(cx, cy, cz, w, h, d, color, label, isHighlighted) {
+  const hw = w / 2, hh = h / 2, hd = d / 2;
+  const verts = [
+    [cx - hw, cy - hh, cz - hd], [cx + hw, cy - hh, cz - hd],
+    [cx + hw, cy + hh, cz - hd], [cx - hw, cy + hh, cz - hd],
+    [cx - hw, cy - hh, cz + hd], [cx + hw, cy - hh, cz + hd],
+    [cx + hw, cy + hh, cz + hd], [cx - hw, cy + hh, cz + hd]
+  ].map(v => project3D(v[0], v[1], v[2]));
+
+  const edges = [
+    [0,1],[1,2],[2,3],[3,0],
+    [4,5],[5,6],[6,7],[7,4],
+    [0,4],[1,5],[2,6],[3,7]
+  ];
+
+  gCtx.strokeStyle = isHighlighted ? '#FFC300' : color;
+  gCtx.lineWidth = isHighlighted ? 2.3 : 1.25;
+  gCtx.fillStyle = isHighlighted ? 'rgba(255, 195, 0, 0.16)' : 'rgba(0, 255, 204, 0.05)';
+
+  gCtx.beginPath();
+  gCtx.moveTo(verts[0].x, verts[0].y);
+  gCtx.lineTo(verts[1].x, verts[1].y);
+  gCtx.lineTo(verts[2].x, verts[2].y);
+  gCtx.lineTo(verts[3].x, verts[3].y);
+  gCtx.closePath();
+  gCtx.fill();
+
+  edges.forEach(e => {
+    gCtx.beginPath();
+    gCtx.moveTo(verts[e[0]].x, verts[e[0]].y);
+    gCtx.lineTo(verts[e[1]].x, verts[e[1]].y);
+    gCtx.stroke();
+  });
+
+  if (label) {
+    const center = project3D(cx, cy - hh - 8, cz);
+    const fontSize = gCanvas.width < 460 ? 9 : 11;
+    gCtx.font = isHighlighted ? `bold ${fontSize + 1}px "JetBrains Mono"` : `${fontSize}px "JetBrains Mono"`;
+    gCtx.fillStyle = isHighlighted ? '#FFC300' : '#F8F9FA';
+    gCtx.fillText(label, center.x - 28, center.y);
+  }
+}
+
+function render3DGlasses() {
+  gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+  if (autoSpin) rotY += 0.007;
+  explodeFactor += ((exploded ? 26 : 0) - explodeFactor) * 0.1;
+
+  drawBox3D(-46, 0, 55, 58, 42, 5, '#00FFCC', '', false);
+  drawBox3D(46, 0, 55, 58, 42, 5, '#00FFCC', '', false);
+  drawBox3D(0, -8, 55, 34, 10, 6, '#00FFCC', '', false);
+
+  drawBox3D(0, -8, 62 + explodeFactor * 0.7, 11, 11, 8, '#38bdf8', 'OV2640 CAM', activeComponent === 'brain');
+  drawBox3D(34, -10, 46, 20, 18, 2, '#00FFCC', 'HUD GLASS', activeComponent === 'optics');
+
+  drawBox3D(76, -4, -5, 5, 14, 120, '#64748b', '', false);
+  drawBox3D(84 + explodeFactor, -4, -18, 6, 28, 42, '#3b82f6', 'ESP32-CAM', activeComponent === 'brain');
+  drawBox3D(82 + explodeFactor * 1.2, -16, 28, 24, 24, 38, '#00FFCC', '50mm HUD', activeComponent === 'optics');
+  drawBox3D(81 + explodeFactor * 0.8, 4, 34, 3, 12, 14, '#f43f5e', 'TTP223+LED', activeComponent === 'sos');
+
+  drawBox3D(-76, -4, -5, 5, 14, 120, '#64748b', '', false);
+  drawBox3D(-84 - explodeFactor, -4, -12, 5, 20, 22, '#a855f7', 'MAX98357', activeComponent === 'audio');
+  drawBox3D(-78 - explodeFactor * 0.8, 10, 28, 10, 6, 10, '#eab308', 'INMP441', activeComponent === 'audio');
+  drawBox3D(-78 - explodeFactor * 0.8, 10, 6, 8, 8, 8, '#ef4444', 'SOS PAD', activeComponent === 'sos');
+  drawBox3D(-82 - explodeFactor, -4, -42, 8, 16, 28, '#10b981', '5V LIPO', activeComponent === 'power');
+
+  requestAnimationFrame(render3DGlasses);
+}
+render3DGlasses();
+</script>
+</body>
+</html>
