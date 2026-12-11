@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Aivora AI Smart Glasses — Modi Public School Science Exhibition, Kota</title>
+  <style>
+    :root {
+      --bg-cosmic: #06030d;
+      --bg-card: #120822;
+      --bg-card-elevated: #1a0b2e;
+      --mint: #00ffcc;
+      --gold: #ffc300;
+      --violet: #7c3aed;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --border-glow: rgba(0, 255, 204, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cosmic);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(0, 255, 204, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 195, 0, 0.1), transparent 50%);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    /* Top Exhibition Banner */
+    .exhibition-banner {
+      background: linear-gradient(90deg, rgba(26, 11, 46, 0.96), rgba(18, 8, 34, 0.96));
+      border-bottom: 1px solid var(--border-glow);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 3, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: clamp(1.15rem, 3.5vw, 1.4rem);
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--mint);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 3vw, 26px);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--mint);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: clamp(36px, 7vw, 80px) 0 clamp(32px, 6vw, 64px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 5vw, 48px);
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid rgba(0, 255, 204, 0.35);
+      color: var(--mint);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 15%, var(--mint) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mint), #00c9a7);
+      color: #05020a;
+      box-shadow: 0 8px 24px rgba(0, 255, 204, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 195, 0, 0.45);
+    }
+
+    /* HUD Visual Card */
+    .hud-showcase {
+      background: linear-gradient(160deg, var(--bg-card-elevated), var(--bg-card));
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 30px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .hud-screen {
+      background: #070412;
+      border: 1px solid rgba(0, 255, 204, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--mint);
+      border-bottom: 1px dashed rgba(0, 255, 204, 0.25);
+      padding-bottom: 10px;
+    }
+
+    .hud-metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .hud-metric strong {
+      color: var(--gold);
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(32px, 6vw, 64px) 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+      margin-bottom: 28px;
+      max-width: 65ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 3vw, 24px);
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--bg-card-elevated), var(--bg-card));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: clamp(18px, 3.5vw, 26px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(0, 255, 204, 0.12);
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mint);
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact / Lead Card */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(26, 11, 46, 0.95), rgba(18, 8, 34, 0.95));
+      border: 1px solid rgba(255, 195, 0, 0.35);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 34px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info h3 {
+      font-size: clamp(1.25rem, 3.8vw, 1.6rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 16px 96px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Mobile-Safe AI Assistant Floating Button & Panel */
+    .ai-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 204, 0.6);
+      background: linear-gradient(135deg, #1a0b2e, #0d061a);
+      color: var(--mint);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 255, 204, 0.25);
+    }
+
+    .aivora-chat-box {
+      position: fixed;
+      right: 16px;
+      bottom: 82px;
+      width: min(380px, calc(100vw - 32px));
+      max-height: 70vh;
+      background: #120822;
+      border: 1px solid var(--mint);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .aivora-chat-box.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: #1a0b2e;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 255, 204, 0.25);
+    }
+
+    .chat-header strong {
+      color: var(--mint);
+      font-size: 0.98rem;
+    }
+
+    .chat-close {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .chat-messages {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      max-height: 300px;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 12px;
+      max-width: 88%;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid rgba(0, 255, 204, 0.25);
+      color: var(--text-main);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: rgba(255, 195, 0, 0.16);
+      border: 1px solid rgba(255, 195, 0, 0.35);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      color: var(--mint);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #0d061a;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      min-width: 0;
+      background: #1a0b2e;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .chat-input-row button {
+      background: var(--mint);
+      color: #06030d;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Tablet & Phone Breakpoints */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-bar {
+        justify-content: center;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .contact-box .btn {
+        width: 100%;
+      }
+
+      .ai-fab {
+        right: 12px;
+        bottom: 14px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+      }
+
+      .aivora-chat-box {
+        right: 12px;
+        bottom: 72px;
+        width: calc(100vw - 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="exhibition-banner">
+    Modi Public School Science Exhibition, Kota &bull; Live Prototype Showcase
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00ffcc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12h2l2-3h4l2 3h0l2-3h4l2 3h2" />
+          <rect x="3" y="9" width="7" height="6" rx="2" />
+          <rect x="14" y="9" width="7" height="6" rx="2" />
+        </svg>
+        AIVORA <span>AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#architecture">System</a>
+        <a href="#contact">Project Lead</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">Next-Gen Assistive Eyewear</div>
+        <h1>Aivora AI Smart Glasses</h1>
+        <p>
+          A wearable safety and heads-up display system engineered with real-time HUD overlays,
+          live GPS navigation, instant emergency SOS alerts, and an integrated voice-ready AI companion.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="toggleChat(true)">
+            Ask Aivora Assistant
+          </button>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+      </div>
+
+      <div class="hud-showcase" aria-label="Live Smart Glasses HUD Simulation">
+        <div class="hud-screen">
+          <div class="hud-top">
+            <span>AIVORA HUD v2.6</span>
+            <span>GPS LOCKED &bull; KOTA</span>
+          </div>
+          <div class="hud-metric">
+            <span>Navigation Overlay</span>
+            <strong>Turn Right &bull; 40m</strong>
+          </div>
+          <div class="hud-metric">
+            <span>SOS Emergency Beacon</span>
+            <strong>STANDBY READY</strong>
+          </div>
+          <div class="hud-metric">
+            <span>AI Vision &amp; Voice Core</span>
+            <strong>ONLINE</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Core Capabilities</h2>
+      <p class="section-subtitle">
+        Designed for hands-free awareness, rapid emergency response, and everyday smart assistance.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4l3 2" />
+            </svg>
+          </div>
+          <h3>Optical HUD Display</h3>
+          <p>Projects crisp time, direction cues, and system alerts directly into the wearer's line of sight without blocking peripheral vision.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+          </div>
+          <h3>Live GPS Tracking</h3>
+          <p>Continuously computes real-time coordinates for turn-by-turn guidance and instant location sharing with trusted contacts.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <h3>One-Touch SOS Alert</h3>
+          <p>Triggers immediate distress notifications bundled with live GPS coordinates for rapid personal safety assistance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2 class="section-title">How Aivora Works</h2>
+      <p class="section-subtitle">
+        Compact wearable hardware paired with intelligent software processing.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. Sensor &amp; GPS Input</h3>
+          <p>Onboard positioning and trigger sensors capture location data and user commands in real time.</p>
+        </article>
+        <article class="card">
+          <h3>2. Micro-HUD Projection</h3>
+          <p>Low-power optical display module renders high-contrast telemetry readable indoors and outdoors.</p>
+        </article>
+        <article class="card">
+          <h3>3. Aivora AI Companion</h3>
+          <p>Answers project questions, explains safety triggers, and guides users through hardware features.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>Project Lead: Mohammed Arfan</h3>
+          <p>Modi Public School Science Exhibition, Kota &bull; Contact: +91 63783 44945</p>
+        </div>
+        <a href="tel:+916378344945" class="btn btn-primary">Call +91 63783 44945</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Aivora AI Smart Glasses &bull; Built by Mohammed Arfan &bull; Modi Public School Science Exhibition, Kota
+  </footer>
+
+  <!-- Floating AI Assistant Button -->
+  <button type="button" class="ai-fab" onclick="toggleChat()" aria-label="Open Aivora AI Assistant">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00ffcc" stroke-width="2.2" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span>Aivora Assistant</span>
+  </button>
+
+  <!-- AI Assistant Chat Window -->
+  <div class="aivora-chat-box" id="aivoraChatBox" role="dialog" aria-label="Aivora AI Assistant">
+    <div class="chat-header">
+      <strong>Aivora AI Assistant</strong>
+      <button type="button" class="chat-close" onclick="toggleChat(false)" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        Welcome to Aivora AI Smart Glasses! Ask me about our HUD display, GPS tracking, SOS safety alert, or project creator.
+      </div>
+    </div>
+    <div class="quick-chips">
+      <button type="button" class="chip" onclick="askPreset('How does SOS work?')">SOS Safety</button>
+      <button type="button" class="chip" onclick="askPreset('Tell me about HUD & GPS')">HUD &amp; GPS</button>
+      <button type="button" class="chip" onclick="askPreset('Who built Aivora?')">Creator</button>
+    </div>
+    <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+      <input type="text" id="chatInput" placeholder="Ask about Aivora..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleChat(forceState) {
+      const box = document.getElementById("aivoraChatBox");
+      if (typeof forceState === "boolean") {
+        box.classList.toggle("open", forceState);
+      } else {
+        box.classList.toggle("open");
+      }
+    }
+
+    function appendMessage(text, sender) {
+      const container = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes("sos") || q.includes("emergency") || q.includes("safety")) {
+        return "The SOS system sends an instant emergency alert along with the wearer's live GPS location to pre-saved emergency contacts.";
+      }
+      if (q.includes("gps") || q.includes("location") || q.includes("navigation")) {
+        return "Aivora uses real-time GPS tracking to show turn-by-turn directions on the HUD and share live coordinates during emergencies.";
+      }
+      if (q.includes("hud") || q.includes("display") || q.includes("screen")) {
+        return "The optical HUD projects clear navigation cues, system status, and alerts directly in front of your eye without blocking real-world vision.";
+      }
+      if (q.includes("who") || q.includes("creator") || q.includes("arfan") || q.includes("contact") || q.includes("school")) {
+        return "Aivora AI Smart Glasses was created by Mohammed Arfan (+91 63783 44945) for the Modi Public School Science Exhibition, Kota.";
+      }
+      return "Aivora AI Smart Glasses combines a heads-up display (HUD), live GPS navigation, one-touch SOS alerts, and an AI assistant. Ask about SOS, HUD, GPS, or the creator!";
+    }
+
+    function askPreset(question) {
+      appendMessage(question, "user");
+      setTimeout(() => appendMessage(getBotReply(question), "bot"), 200);
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      input.value = "";
+      setTimeout(() => appendMessage(getBotReply(text), "bot"), 200);
+    }
+  </script>
+</body>
+</html>
