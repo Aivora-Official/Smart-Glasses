@@ -476,7 +476,7 @@
     margin-bottom: 30px;
   }
 
-  .btn-primary, .btn-secondary, .btn-whatsapp {
+  .btn-primary, .btn-secondary, .btn-whatsapp, .btn-prebook {
     padding: 14px 22px;
     min-height: 46px;
     border-radius: 8px;
@@ -504,6 +504,18 @@
   .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 0 35px rgba(255, 195, 0, 0.75);
+  }
+
+  .btn-prebook {
+    color: #05040a;
+    background: linear-gradient(135deg, var(--aether-mint), #7efce3);
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.42);
+    border: none;
+  }
+
+  .btn-prebook:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(0, 255, 204, 0.72);
   }
 
   .btn-secondary {
@@ -1566,6 +1578,7 @@
       flex-direction: column;
     }
     .hero-buttons .btn-primary,
+    .hero-buttons .btn-prebook,
     .hero-buttons .btn-secondary,
     .hero-buttons .btn-whatsapp {
       width: 100%;
@@ -1717,6 +1730,7 @@
 
 <!-- MOBILE NAVIGATION DRAWER -->
 <div class="mobile-drawer" id="mobile-drawer">
+  <a href="https://forms.gle/E1nMYVkDur4Jpobw5" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">Pre-Book &amp; Register Name</a>
   <a href="#aivora-ecosystem" onclick="closeMobileMenu()">Aivora AI Live Console</a>
   <a href="#hardware-3d" onclick="closeMobileMenu()">3D Hardware &amp; Optics</a>
   <a href="#hud-simulator" onclick="closeMobileMenu()">Corner HUD &amp; Judge Lab</a>
@@ -1738,6 +1752,7 @@
       <strong>Aivora AI</strong>—created and owned by <strong>Mohammed Arfan</strong>—is the upcoming intelligence platform launching on <strong>25 December 2026</strong> to shape the future. This working wearable prototype pairs a 50mm Optical Corner HUD, subtle GPIO-4 SOS flash cue + siren, and on-demand ESP32-CAM vision.
     </p>
     <div class="hero-buttons">
+      <a href="https://forms.gle/E1nMYVkDur4Jpobw5" target="_blank" rel="noopener noreferrer" class="btn-prebook">PRE-BOOK &amp; REGISTER</a>
       <a href="#aivora-ecosystem" class="btn-primary">TRY AIVORA AI LIVE</a>
       <a href="tel:+917014700000" class="btn-secondary">CALL MOHAMMED ARFAN</a>
       <button type="button" class="btn-whatsapp" onclick="openWhatsAppModal('25 Dec Launch Info')">WHATSAPP CONNECT</button>
@@ -2142,23 +2157,26 @@
 
 <!-- DIRECT CONTACT & WHATSAPP CONNECT SECTION -->
 <section id="contact">
-  <span class="section-tag">DIRECT ACCESS &bull; CALL &amp; WHATSAPP</span>
+  <span class="section-tag">PRE-BOOKING, CALL &amp; WHATSAPP</span>
   <h2 class="section-title">CONNECT WITH <span>MOHAMMED ARFAN</span></h2>
   <p class="section-subtitle">
-    Want to talk to the creator of Aivora AI, schedule a live prototype demo, or share exhibition feedback? Open our WhatsApp Intro Box or call directly below.
+    Register your name for pre-booking, talk to the creator of Aivora AI, schedule a live prototype demo, or share exhibition feedback below.
   </p>
 
   <div class="contact-grid">
     <div class="contact-card">
       <div>
-        <div class="cyber-tag" style="display:inline-block; margin-bottom:12px;">CREATOR &amp; OWNER DESK</div>
-        <h3 style="font-family:'Orbitron',sans-serif; font-size:1.45rem; margin-bottom:10px;">Direct Call &amp; WhatsApp</h3>
+        <div class="cyber-tag" style="display:inline-block; margin-bottom:12px;">PRE-BOOKING &amp; CREATOR DESK</div>
+        <h3 style="font-family:'Orbitron',sans-serif; font-size:1.45rem; margin-bottom:10px;">Pre-Book, Call &amp; WhatsApp</h3>
         <p style="color:var(--text-muted); font-size:1rem;">
-          Reach out directly to <strong>Mohammed Arfan</strong>—Creator, Owner &amp; Lead Architect of <strong>Aivora AI</strong> (launching 25 December 2026) and Aivora Smart Glasses.
+          Fill out the official pre-booking form to register your name early, or reach out directly to <strong>Mohammed Arfan</strong>—Creator, Owner &amp; Lead Architect of <strong>Aivora AI</strong> (launching 25 December 2026).
         </p>
       </div>
 
       <div class="direct-actions">
+        <a href="https://forms.gle/E1nMYVkDur4Jpobw5" target="_blank" rel="noopener noreferrer" class="btn-prebook">
+          OPEN PRE-BOOKING &amp; NAME FORM
+        </a>
         <a href="tel:+917014700000" class="btn-primary">
           CALL MOHAMMED ARFAN DIRECTLY
         </a>
